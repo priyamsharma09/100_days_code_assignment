@@ -1,0 +1,21 @@
+/* Q106: Find each element's nearest greater element to its right with a nested-loop brute-force
+ * approach; print comma-separated results. */
+#include <stdio.h>
+int main(void) {
+    int n, a[1000];
+    if (scanf("%d", &n) != 1 || n < 1 || n > 1000)
+        return 1;
+    for (int i = 0; i < n; i++)
+        if (scanf("%d", &a[i]) != 1)
+            return 1;
+    for (int i = 0; i < n; i++) {
+        int next = -1;
+        for (int j = i + 1; j < n; j++)
+            if (a[j] > a[i]) {
+                next = a[j];
+                break;
+            }
+        printf("%d%c", next, i == n - 1 ? '\n' : ',');
+    }
+    return 0;
+}
